@@ -6,20 +6,23 @@
 
 ### Components:
 
-- **Main User Interface:** Provides a GUI for the user to interact with, a bridge between user and system.
-- **Prompt Engine:** Converts user input into structured prompts for the LLM Model.
-- **User Reading Progress Knowledge Base:** Stored information regarding user's reading progress.
-- **LLM Model:** The model responsible for providing responses.
-- **Vector Database:** The place where novels are stored in embeddings.  
+1. Main User Interface
+2. Embedding Engine
+3. Knowledge Retrieval Module
+4. User Reading Progress Knowledge Base
+5. Vector Database
+6. Prompt Engine
+7. LLM model  
 
 ### Process Flow:
 
 1. User enters a prompt via the `Main User Interfact`.
-2. This input is passed to the `Prompt Engine`.
-3. `Prompt Engine` then converts the input into a structured prompt for the `LLM Model`.
-4. During step 3, `Prompt Engine` also adds user reading progress into prompt so the model does not provide spoilers. This can be later configured as optional, either via a prompt or a checkbox.
-5. `LLM Model` retrieves relevant information from the vector database and creates its response.
-6. Response is shown on the `Main User Interface`.
+2. The input is processed and given to the `Embedding Engine` which converts it into a vector.
+3. The vectors are passed to `Knowledge Retrieval Module` which fetches relevant information from `Vector Database` based on user's reading progress stored in `User Reading Progress Knowledge Base`.
+4. This retrieved information is fed into the prompt engine.
+5. The prompt engine converts the retrieved information and raw user input into a structured prompt. 
+6. The structured prompt is given to LLM which then generates a response.
+7. This response is forwarded to the user interface.
 
 Last Modified: `24-Dec-2026`
 

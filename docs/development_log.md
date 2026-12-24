@@ -2,6 +2,8 @@
 
 ## Initial Design Creation
 
+**THIS WAS AN INCORRECT DECISION AND HAS BEEN UPDATED** [**HERE**](#architecture-design-correction---1)
+
 Date: `24-Dec-2026`
 
 Initial architecture design was made, consisting of five components:
@@ -11,8 +13,6 @@ Initial architecture design was made, consisting of five components:
 3. User Reading Progress Knowledge Base
 4. LLM Model
 5. Vector Database
-
-For more detail check [Design Doc](design_doc.md)
 
 ## Decision on UI
 
@@ -34,3 +34,21 @@ Date: `24-Dec-2026`
 Upon research, Qwen2.5 4B was selected as the LLM model. This 4B model is expected to run smoothly in the development machine/environment. Additionally, it provides reasoning/thinking capabilities. 
 
 Together with this, a combination of Qwen3-Embedding-0.6B and BM25 combined via Reciprocal Rank Fusion (RRF) was decided as the embedding models (engine). Qwe 3-Embedding-0.6B provides higher semantic MTEB score and a bigger (32K) Context, meanwhile BM25 provides exact keyword precision, making this combination ideal for novel discussions where semantic understanding and exact nouns (character names, places, moves etc.) are important.
+
+## Architecture Design Correction - 1
+
+Date: `24-Dec-2026`
+
+The initial design was based on a misconception regarding RAG pipeline that vector database connects directly to LLM. Hence, the design was changed to reflect the correct RAG pipeline.
+
+The system now consists of following components:
+
+1. Main User Interface
+2. Embedding Engine
+3. Knowledge Retrieval Module
+4. User Reading Progress Knowledge Base
+5. Vector Database
+6. Prompt Engine
+7. LLM model  
+
+For more detail check [Design Doc](design_doc.md)
