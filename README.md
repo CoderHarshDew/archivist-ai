@@ -1,5 +1,5 @@
 # Archivist-AI
 
-Your goto chatbot for discussing your favorite novels.
+Remembers everything you've read, spoils nothing you haven't.
 
 ---
