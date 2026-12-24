@@ -31,7 +31,7 @@ There is also the possibility of keeping both so user can freely choose.
 
 Date: `24-Dec-2026`
 
-Upon research, Qwen2.5 4B was selected as the LLM model. This 4B model is expected to run smoothly in the development machine/environment. Additionally, it provides reasoning/thinking capabilities. 
+Upon research, Qwen3.5 4B was selected as the LLM model. This 4B model is expected to run smoothly in the development machine/environment. Additionally, it provides reasoning/thinking capabilities. 
 
 Together with this, a combination of Qwen3-Embedding-0.6B and BM25 combined via Reciprocal Rank Fusion (RRF) was decided as the embedding models (engine). Qwe 3-Embedding-0.6B provides higher semantic MTEB score and a bigger (32K) Context, meanwhile BM25 provides exact keyword precision, making this combination ideal for novel discussions where semantic understanding and exact nouns (character names, places, moves etc.) are important.
 
@@ -52,3 +52,25 @@ The system now consists of following components:
 7. LLM model  
 
 For more detail check [Design Doc](design_doc.md)
+
+## Vector DB choice
+
+Date: `24-Dec-2026`
+
+Upon research, Qdrant was chosen as Vector DB for the system. It can be run locally and has built in support for BM25 and RRF. However, locally it can only support single process mode, meaning only one process can access the database at a time.
+
+## Disk & RAM optimization (for Embedding and Vector DB)
+
+Date: `24-Dec-2026`
+
+For EPUBs, a Vector DB takes almost as much space in Disk and RAM as the total EPUB size. Considering an EPUB is usually around 2 MB (unextracted) and 5 MB (extracted) and the  example observed (7 MB unextracted and 17 extracted) we can at least accommodate 30 EPUBs in our Vector DB (under 1 GB size) which is plenty for the prototype.
+
+The selected embedding model Qwen-Embedding-0.6B supports Matryoshka Representation Learning (MRL) allowing us to slice off the end of embedding vectors to shrink dimensions effectively reducing vector sizes for both RAM & Disk. Meanwhile, BM25 is much lighter as it only stores the exact words that appear in text chunk.
+
+The selected Vector DB, Qdrant, supports Hierarchical Navigable Small World (HNSW) Indexing and Memory Mapping (mmap) which would allow us to load a small index of vectors for a quick query and then load specific parts of Vector DB as needed. Coupling it with int8 quantization + oversampling + re-scoring we could reduce our RAM load, as this would allow us to do int8 lookups which are faster than float32 lookups, and oversampling and re-scoring would ensure we do not suffer accuracy loss.
+
+## Context Size Decision
+
+Date: `24-Dec-2026`
+
+Although Qwen3.5 4B supports 32K context size, using 400 - 500 is a better choice as using larger context would make the vector an average of everything reducing retrieval accuracy. Hence, a context size of 500 tokens has been decided.
