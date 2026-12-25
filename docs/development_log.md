@@ -82,3 +82,16 @@ Date: `25-Dec-2026`
 The overall architecture design was refined, adding the process of embedding raw EPUBs and storing them into the Vector DB.
 
 For more detail check [Design Doc](design_doc.md)
+## Dimension Size
+
+Date: `25-Dec-2026`
+
+It has been decided that we're implementing MRL into the system, allowing us to shrink dimension sizes accordingly. 
+
+On 500 Token chunks the ideal dimension sizes (expected) are 1024, 512 and 256. The default will be set to 1024 and on need it may be shrunk to 512 or 256.
+
+## L2 Norm fix
+
+Applying MRL and shrinking dimension size may change the L2 Norm, and it may no longer be equal to 1.0. This would make the search corrupt (if vector A had more info in the first 512 dimensions and B didn't, A would have unfair advantage over B) or extra runtime compute as maths become complex. This would result in inaccurate and slow retrievals, impacting system performance.
+
+To solve this L2 normalization should be implemented.
