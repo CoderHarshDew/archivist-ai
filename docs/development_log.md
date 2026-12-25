@@ -74,3 +74,9 @@ The selected Vector DB, Qdrant, supports Hierarchical Navigable Small World (HNS
 Date: `24-Dec-2026`
 
 Although Qwen3.5 4B supports 32K context size, using 400 - 500 is a better choice as using larger context would make the vector an average of everything reducing retrieval accuracy. Hence, a context size of 500 tokens has been decided.
+
+## Implementation of EPUB embedding
+
+The overall architecture design was refined, adding the process of embedding raw EPUBs and storing them into the Vector DB.
+
+For more detail check [Design Doc](design_doc.md)

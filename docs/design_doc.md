@@ -12,9 +12,12 @@
 4. User Reading Progress Knowledge Base
 5. Vector Database
 6. Prompt Engine
-7. LLM model  
+7. LLM model
+8. RAW EPUBs
 
 ### Process Flow:
+
+### User Query Flow
 
 1. User enters a prompt via the `Main User Interfact`.
 2. The input is processed and given to the `Embedding Engine` which converts it into a vector.
@@ -24,7 +27,13 @@
 6. The structured prompt is given to LLM which then generates a response.
 7. This response is forwarded to the user interface.
 
-Last Modified: `24-Dec-2026`
+### EPUB Embedding Flow
+
+1. The Raw EPUB files are passed to `Embedding Engine`.
+2. It splits them into chunks of 500 tokens and converts them into vectors.
+3. These vectors are written into `Vector DB`.
+
+Last Modified: `25-Dec-2026`
 
 ---
 
