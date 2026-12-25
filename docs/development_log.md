@@ -116,3 +116,11 @@ The system uses Qwen3-Embedding-0.6B and BM25.
 Qwen3-Embedding-0.6B's performance would have a negative impact from processing steps like stop word removal, stemming and lemmatization, as it relies on natural grammar, punctuations and sentence structures. For this model the only processing needed would be raw text extraction and whitespace normalization. This would need to be built.
 
 Unlike Qwen3-Embedding-0.6B, BM25 operates on exact lexical term matches, so it does not need grammar, punctuation or sentence structures. Hence, it benefits from text processing steps. Qdrant has built-in BM25 text processing, which can be utilized for this purpose so there is no need to build a text parser for this.  
+
+## Frontend Stack
+
+Date: `25-Dec-2026`
+
+It was decided that initially a frontend should be made to allow easy interaction with the system.
+
+For frontend, PySide6 and Qt designer were chosen. Qt designer allows easily making frontend (.ui files) via a GUI, while with PySide6 integrating the frontend with backend becomes relatively easy. The frontend created by these would also be light-weight as it uses native OS widgets.   
