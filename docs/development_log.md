@@ -77,6 +77,8 @@ Although Qwen3.5 4B supports 32K context size, using 400 - 500 is a better choic
 
 ## Implementation of EPUB embedding
 
+Date: `25-Dec-2026`
+
 The overall architecture design was refined, adding the process of embedding raw EPUBs and storing them into the Vector DB.
 
 For more detail check [Design Doc](design_doc.md)
