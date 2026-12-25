@@ -123,4 +123,6 @@ Date: `25-Dec-2026`
 
 It was decided that initially a frontend should be made to allow easy interaction with the system.
 
-For frontend, PySide6 and Qt designer were chosen. Qt designer allows easily making frontend (.ui files) via a GUI, while with PySide6 integrating the frontend with backend becomes relatively easy. The frontend created by these would also be light-weight as it uses native OS widgets.   
+For frontend, PySide6 and Qt designer were chosen. Qt designer allows easily making frontend (.ui files) via a GUI, while with PySide6 integrating the frontend with backend becomes relatively easy. The frontend created by these would also be light-weight as it uses native OS widgets.
+
+## 
