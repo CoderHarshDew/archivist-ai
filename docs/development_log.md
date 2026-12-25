@@ -82,6 +82,7 @@ Date: `25-Dec-2026`
 The overall architecture design was refined, adding the process of embedding raw EPUBs and storing them into the Vector DB.
 
 For more detail check [Design Doc](design_doc.md)
+
 ## Dimension Size
 
 Date: `25-Dec-2026`
@@ -92,6 +93,26 @@ On 500 Token chunks the ideal dimension sizes (expected) are 1024, 512 and 256. 
 
 ## L2 Norm fix
 
+Date: `25-Dec-2026`
+
 Applying MRL and shrinking dimension size may change the L2 Norm, and it may no longer be equal to 1.0. This would make the search corrupt (if vector A had more info in the first 512 dimensions and B didn't, A would have unfair advantage over B) or extra runtime compute as maths become complex. This would result in inaccurate and slow retrievals, impacting system performance.
 
 To solve this L2 normalization should be implemented.
+
+## Vector DB Redundancy
+
+Date: `25-Dec-2026`
+
+Each embedding model is trained differently and utilizes different internal mathematical operations to convert raw text into vectors. Due to this, if model A uses its encoding to query a database build on model B's encoding, the retrieval is random and broken. 
+
+To fix this issue each model must get its own corresponding vector database, creating redundancy. For this system, redundancy is important as it utilizes a hybrid embedding approach.
+
+## Text Processing
+
+Date: `25-Dec-2026`
+
+The system uses Qwen3-Embedding-0.6B and BM25. 
+
+Qwen3-Embedding-0.6B's performance would have a negative impact from processing steps like stop word removal, stemming and lemmatization, as it relies on natural grammar, punctuations and sentence structures. For this model the only processing needed would be raw text extraction and whitespace normalization. This would need to be built.
+
+Unlike Qwen3-Embedding-0.6B, BM25 operates on exact lexical term matches, so it does not need grammar, punctuation or sentence structures. Hence, it benefits from text processing steps. Qdrant has built-in BM25 text processing, which can be utilized for this purpose so there is no need to build a text parser for this.  
