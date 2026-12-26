@@ -136,3 +136,31 @@ It was decided that llama.cpp would be used as the LLM inference engine because 
 Date: `26-Dec-2026`
 
 It was decided that using Qt Designer, the frontend would be made first so that it is easy to interact with the system during development.
+
+## Development Plan
+
+Date: `26-Dec-2026`
+
+The plan for the development of Novel-Archivist-AI is to follow an Agile SDLC like approach. The system would be built in stages or sprints, each adding one new functionality into the system. Each stage would provide one complete, interactable and change-visible (the modification done in the system would be visible to end user) version of the system. 
+
+The planned stages are:
+
+### 1. Basic Chatbot
+
+The system would have a front-end connected with an LLM model and be capable of chat. The prompt engine would be implemented for better performance, but it would not provide additional information to the chatbot and just refine user input. The chatbot would also have a chat history, however, user information "memory" would not  persist across chats.
+
+### 2. Personalized Chatbot
+
+This stage would enable the chatbot to generate memory from chats, which persist across chats. 
+
+### 3. RAG Implementation
+
+In this stage, RAG would be completely implemented, allowing model to answer questions based on novels, however the model would not be aware of user reading progress at this point and hence it'd provide answers based on the entire novel instead of upto user reading progress.
+
+### 4. Anti Spoiler Guardrails
+
+This stage would implement the necessary guardrails to prevent the chatbot from providing spoilers. This and including any other feature that may need user preference would be made configurable from the settings.
+
+### 5. Advanced Setup (Optional)
+
+This stage would not modify the system directly, but would make the setup more advanced, allowing user to select from a range of different models and features. The system would also have  "preset setup configurations" so that a non-technical user can select one suitable for them. This stage may or not get implemented. 
