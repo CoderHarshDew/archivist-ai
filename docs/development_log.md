@@ -130,3 +130,9 @@ For frontend, PySide6 and Qt designer were chosen. Qt designer allows easily mak
 Date: `26-Dec-2026`
 
 It was decided that llama.cpp would be used as the LLM inference engine because it is faster than its alternatives and provides direct GGUF control.
+
+## Development order
+
+Date: `26-Dec-2026`
+
+It was decided that using Qt Designer, the frontend would be made first so that it is easy to interact with the system during development.
